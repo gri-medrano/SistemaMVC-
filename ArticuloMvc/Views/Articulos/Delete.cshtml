@@ -1,0 +1,13 @@
+﻿@model ArticuloMvc.Dtos.ArticuloDto
+@{
+    ViewBag.Title = "Eliminar Articulo";
+}
+
+<h2>Eliminar Articulo</h2>
+<p><a class="btn btn-outline-light btn-sm" asp-action="Index">Volver a la lista de articulos</a></p>
+<p>¿Está seguro de que desea eliminar el articulo "@Model.DescripcionDto"?</p>
+
+<form asp-action="Delete" asp-route-id="@Model.IdDto" method="post">
+    <button class="btn btn-danger btn-sm" type="submit">Eliminar</button>
+    <a class="btn btn-secondary btn-sm" asp-action="Index">Cancelar</a>
+</form>

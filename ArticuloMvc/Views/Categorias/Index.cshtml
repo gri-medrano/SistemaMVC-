@@ -1,0 +1,46 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model List<ArticuloMvc.Dtos.CategoriaDto>
+
+
+@{
+	ViewBag.Title = "Categorias";
+}
+
+<h2>Categorias</h2>
+
+<p><a class="btn btn-primary btn-sm" asp-action="Create">Crear Nueva Categoria</a></p>
+<div class="table-responsive">
+	<table class="table table-dark table-hover align-middle mt-3">
+
+		<thead>
+			<tr>
+				<th>Id</th>
+				<th>Nombre</th>
+				<th>Acciones</th>
+			</tr>
+		</thead>
+
+		<tbody>
+			@if (Model.Count == 0)
+			{
+				<tr>
+					<td colspan="3" class="text-center py-4">No hay categorias disponibles.</td>
+				</tr>
+			}
+			@foreach (var categoria in Model)
+			{
+				<tr>
+					<td>@categoria.Id</td>
+					<td>@categoria.Nombre</td>
+					<td>
+						<a class="btn btn-outline-warning btn-sm" asp-action="Edit" asp-route-id="@categoria.Id">Editar</a>
+						<a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@categoria.Id">Eliminar</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+
+	</table>
+</div>

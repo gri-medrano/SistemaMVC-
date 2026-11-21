@@ -1,0 +1,25 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model ArticuloMvc.ViewModel.CategoriaViewModel
+@{
+	ViewBag.Title = "Eliminar Categoria";
+}
+
+<h2>Eliminar Categoria</h2>
+<p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de categorias</a></p>
+<p>¿Está seguro de que desea eliminar la categoria "@Model.Nombre"?</p>
+
+@if (Model == null)
+{
+	<p>No se encontró la categoria.</p>
+}
+else
+{
+	<form asp-action="Delete" method="post">
+		<input type="hidden" asp-for="Id" />
+		<button class="btn btn-danger btn-sm" type="submit">Eliminar</button>
+		<a class="btn btn-secondary btn-sm" asp-action="Index">Cancelar</a>
+	</form>
+}

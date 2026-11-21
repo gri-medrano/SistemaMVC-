@@ -1,0 +1,97 @@
+﻿:root {
+    --bg-layout: #F8FAFC; /*fondo*/
+    --bg-surface: #FFFFFF; /* Fondo de tarjetas, sidebar y tablas */
+    --bg-hover: #F1F5F9; /* Fondo al pasar el mouse por una fila o categoría */
+    --border-color: #E2E8F0; /* Líneas divisorias */
+
+    --text-main: #0F172A; /* Títulos y nombres de artículos */
+    --text-muted: #64748B; /* Categorías, SKU o descripciones */
+    /* Estados del stock */
+    --stock-ok: #16A34A; /* Disponible */
+    --stock-low: #D97706; /* Stock bajo */
+    --stock-out: #DC2626; /* Sin stock */
+}
+
+/*layout */
+body {
+    margin: 0;
+    background-color: var(--bg-layout);
+    color: var(--text-main);
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+ /* wwwroot/css/estilos.css */
+ body.fondo-crud {
+        background-color: #121826; /* Ejemplo de fondo oscuro */
+        color: #f1f5f9;
+    }
+.layout-sidebar,
+.layout-header {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+.layout-content {
+    background-color: var(--bg-layout);
+    padding: 1.5rem;
+}
+.table {
+    --bs-table-color: var(--text-main);
+    --bs-table-bg: var(--bg-surface);
+    --bs-table-border-color: var(--border-color);
+    --bs-table-hover-color: var(--text-main);
+    --bs-table-hover-bg: var(--bg-hover);
+    color: var(--text-main);
+}
+
+.table thead th {
+        color: var(--text-main);
+        background-color: var(--bg-hover);
+        border-bottom-color: var(--border-color);
+    }
+nav,
+.navbar,
+.nav-link,
+.navbar-brand {
+    font-family: var(--bs-body-font-family);
+}
+.navbar {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    --bs-navbar-color: var(--text-muted);
+    --bs-navbar-hover-color: var(--text-main);
+    --bs-navbar-active-color: var(--text-main);
+    --bs-navbar-brand-color: var(--text-main);
+    --bs-navbar-brand-hover-color: var(--text-main);
+}
+
+ .navbar .nav-link {
+        border-radius: 0.375rem;
+        transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+ .navbar .nav-link:hover,
+ .navbar .nav-link.active {
+  background-color: var(--bg-hover);
+  color: var(--text-main);
+  }
+
+.form-label {
+    color: var(--text-main);
+    font-weight: 500;
+}
+
+.form-control,
+.form-select {
+    background-color: var(--bg-surface);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+.form-control:focus,
+    .form-select:focus {
+        background-color: var(--bg-surface);
+        color: var(--text-main);
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.25);
+}

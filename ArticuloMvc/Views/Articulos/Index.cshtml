@@ -1,0 +1,66 @@
+﻿@model List<ArticuloMvc.Dtos.ArticuloDto>
+
+@{
+    ViewBag.Title = "Articulos";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Aqui podras ver todos los articulos</h2>
+    <a class="btn btn-primary btn-sm" asp-action="Create">Crear Nuevo Articulo</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-hover align-middle mt-3">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Descripcion</th>
+                <th>Último ingreso</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Precio</th>
+                <th>Categoria Nombre</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr>
+                    <td colspan="8" class="text-center py-4">No hay articulos disponibles.</td>
+                </tr>
+            }
+            @foreach (var articulo in Model)
+            {
+                <tr>
+                    <td>@articulo.IdDto</td>
+                    <td>@articulo.DescripcionDto</td>
+                    <td>@articulo.CantidadDto</td>
+                    <td><strong>@articulo.StockDto</strong></td>
+                    <td>
+                        @if (articulo.StockDto <= 0)
+                        {
+                            <span class="badge bg-danger">Sin stock</span>
+                        }
+                        else if (articulo.StockDto <= 5)
+                        {
+                            <span class="badge bg-warning text-dark">Stock bajo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-success">Disponible</span>
+                        }
+                    </td>
+                    <td>@articulo.PrecioDto</td>
+                    <td>@articulo.CategoriaNombre</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a class="btn btn-outline-warning btn-sm" asp-action="Edit" asp-route-id="@articulo.IdDto">Editar</a>
+                            <a class="btn btn-outline-danger btn-sm" asp-action="Delete" asp-route-id="@articulo.IdDto">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

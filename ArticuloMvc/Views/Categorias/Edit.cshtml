@@ -1,0 +1,33 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model ArticuloMvc.ViewModel.CategoriaViewModel
+@{
+	ViewBag.Title = "Editar Categoria";
+}
+
+<h2>Editar Categoria</h2>
+
+<p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de categorias</a></p>
+
+<p>Por favor, complete el siguiente formulario para editar la categoria:</p>
+
+@if (Model == null)
+{
+	<p>No se encontró la categoria.</p>
+}
+else
+{
+	<form asp-action="Edit" method="post">
+		<input type="hidden" asp-for="Id" />
+		<div class="mb-3">
+			<label class="form-label" asp-for="Nombre"></label>
+			<input class="form-control" asp-for="Nombre" />
+			<span asp-validation-for="Nombre" class="text-danger"></span>
+		</div>
+		<div>
+			<button class="btn btn-outline-light btn-sm" type="submit">Guardar Cambios</button>
+		</div>
+	</form>
+}

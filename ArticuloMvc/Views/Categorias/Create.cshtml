@@ -1,0 +1,26 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model ArticuloMvc.ViewModel.CategoriaViewModel
+
+@{
+	ViewBag.Title = "Crear Categoria";
+}
+
+<h2>Crear Categoria</h2>
+
+<p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de categorias</a></p>
+
+<p>Por favor, complete el siguiente formulario para crear una nueva categoria:</p>
+
+<form asp-action="Create" method="post">
+	<div class="mb-3">
+		<label class="form-label" asp-for="Nombre"></label>
+		<input class="form-control" asp-for="Nombre" />
+		<span asp-validation-for="Nombre" class="text-danger"></span>
+	</div>
+	<div>
+		<button class="btn btn-primary btn-sm" type="submit">Crear</button>
+	</div>
+</form>

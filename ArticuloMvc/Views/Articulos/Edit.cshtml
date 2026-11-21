@@ -1,0 +1,60 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model ArticuloMvc.ViewModel.ArticuloViewModel
+@{
+    ViewBag.Title = "Editar Articulo";
+}
+
+<h2>Editar Articulo</h2>
+
+<p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de articulos</a></p>
+
+<p>Por favor, complete el siguiente formulario para editar el articulo:</p>
+
+@if (Model == null)
+{
+    <p>No se encontró el articulo.</p>
+}
+else
+{
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label class="form-label text-white" asp-for="Descripcion"></label>
+            <input class="form-control" asp-for="Descripcion" />
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-white" asp-for="Stock">Stock actual acumulado</label>
+            <input class="form-control" asp-for="Stock" readonly />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-white" asp-for="Cantidad">Cantidad a sumar</label>
+            <input class="form-control" asp-for="Cantidad" min="0" />
+            <span asp-validation-for="Cantidad" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-white" asp-for="Precio"></label>
+            <input class="form-control" asp-for="Precio" />
+            <span asp-validation-for="Precio" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label text-white" asp-for="CategoriaId">Categoría</label>
+            <select class="form-select" asp-for="CategoriaId" asp-items="Model.Categorias">
+                <option value="0">-- Seleccione una categoría --</option>
+            </select>
+            <span asp-validation-for="CategoriaId" class="text-danger"></span>
+        </div>
+
+        <div>
+            <button class="btn btn-outline-light btn-sm" type="submit">Guardar Cambios</button>
+        </div>
+    </form>
+}

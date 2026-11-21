@@ -1,0 +1,45 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+
+@model ArticuloMvc.ViewModel.ArticuloViewModel
+
+@{
+    ViewBag.Title = "Crear Articulo";
+}
+
+<h2>Crear Articulo</h2>
+
+<p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de articulos</a></p>
+
+<p>Por favor, complete el siguiente formulario para crear un nuevo articulo:</p>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Descripcion"></label>
+        <input class="form-control" asp-for="Descripcion" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Cantidad"></label>
+        <input class="form-control" asp-for="Cantidad" />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label" asp-for="Precio"></label>
+        <input class="form-control" asp-for="Precio" />
+        <span asp-validation-for="Precio" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <select class="form-select" asp-for="CategoriaId" asp-items="Model.Categorias">
+            <option value="0">-- Seleccione una categoría --</option>
+        </select>
+        <span asp-validation-for="CategoriaId" class="text-danger"></span>
+    </div>
+
+    <div>
+        <button class="btn btn-primary btn-sm" type="submit">Crear</button>
+    </div>
+</form>
