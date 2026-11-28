@@ -1,0 +1,67 @@
+ARTICULOMVC - Sistema de Artículos y Categorías
+================================================
+ 
+Aplicación ASP.NET Core MVC (.NET 10) con Entity Framework Core y SQL Server.
+CRUD completo de dos conceptos relacionados: Artículos y Categorías
+(una categoría tiene muchos artículos).
+ 
+Integrante(s): Medrano Mariela Griselda
+Repositorio:   https://github.com/gri-medrano/SistemaMVC-
+ 
+ 
+REQUISITOS PARA EJECUTARLO
+--------------------------
+- .NET SDK 10
+- Visual Studio 2026 (o el SDK por línea de comandos)
+- SQL Server o SQL Server Express instalado y en ejecución
+ 
+ 
+CÓMO EJECUTARLO
+---------------
+1. Descomprimir el zip y abrir ArticuloMvc.slnx con Visual Studio.
+ 
+2. Revisar la cadena de conexión en ArticuloMvc/appsettings.json:
+ 
+   "DefaultConnection": "Server=localhost; Database=ArticulosMvcDb;
+   Trusted_Connection=True; MultipleActiveResultSets=True;
+   TrustServerCertificate=True"
+ 
+   Si el SQL Server tiene otro nombre de instancia (por ejemplo
+   localhost\SQLEXPRESS), cambiar el valor de "Server".
+ 
+3. Crear la base de datos con las migraciones:
+   Herramientas > Administrador de paquetes NuGet > Consola del
+   Administrador de paquetes. En "Proyecto predeterminado" elegir
+   ArticuloMvc y ejecutar:
+ 
+       Update-Database
+ 
+   Esto crea la base ArticulosMvcDb, las tablas Articulos y Categorias,
+   y carga tres categorías iniciales (Electrónica, Ropa, Alimentos).
+ 
+4. Ejecutar el proyecto (F5). Se abre en http://localhost:5289
+ 
+ 
+FUNCIONALIDADES
+---------------
+- Categorías: listar, crear, editar y eliminar.
+  No se puede eliminar una categoría que tenga artículos asociados
+  (se muestra un aviso).
+- Artículos: listar, crear, editar y eliminar.
+  Cada artículo pertenece a una categoría, que se elige en un desplegable.
+ 
+ 
+ARQUITECTURA
+------------
+Controlador -> Servicio -> Repositorio -> DbContext -> Base de datos
+ 
+- Controllers   : reciben las peticiones y devuelven vistas
+- Services      : lógica de negocio; convierten entidades a DTO
+- Repositories  : acceso a datos con Entity Framework Core
+- Dtos          : objetos que viajan entre capas
+- Mappers       : configuración de AutoMapper (entidad <-> DTO <-> ViewModel)
+- ViewModel     : modelos de los formularios, con sus validaciones
+- Models        : entidades (Articulo, Categoria)
+- Data          : ApplicationDbContext y relación entre entidades
+- Migrations    : estructura de la base de datos
+ 
