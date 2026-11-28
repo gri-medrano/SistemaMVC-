@@ -28,6 +28,11 @@ namespace ArticuloMvc.Repositories
             {
                 return false;
             }
+            bool tieneArticulos = await _context.Articulos.AnyAsync(a => a.CategoriaId == id);
+            if (tieneArticulos)
+            {
+                return false;
+            }
             _context.Categorias.Remove(categoria);
             await _context.SaveChangesAsync();
             return true;

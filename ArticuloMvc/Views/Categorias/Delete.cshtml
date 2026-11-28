@@ -10,6 +10,9 @@
 <h2>Eliminar Categoria</h2>
 <p><a class="btn btn-primary btn-sm" asp-action="Index">Volver a la lista de categorias</a></p>
 <p>¿Está seguro de que desea eliminar la categoria "@Model.Nombre"?</p>
+<div class="alert alert-warning">
+	Al eliminar esta categoría se eliminarán también todos los artículos que pertenecen a ella.
+</div>
 
 @if (Model == null)
 {

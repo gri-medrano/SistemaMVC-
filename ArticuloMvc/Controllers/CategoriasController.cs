@@ -90,9 +90,11 @@ namespace ArticuloMvc.Controllers
         [HttpPost, ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            //llama al servicio para eliminar la categoria
-            //redirije a index despues de eliminar
-            await _servicio.DeleteCategoria(id);
+            bool eliminada = await _servicio.DeleteCategoria(id);
+            if (!eliminada)
+            {
+                TempData["Error"] = "No se puede eliminar la categoría porque tiene artículos asociados.";
+            }
             return RedirectToAction(nameof(Index));
         }
 
